@@ -282,7 +282,7 @@ footer{background:var(--sand);color:var(--muted);text-align:center;padding:1.2re
     </div>
     <div class="panel">
       <h3>Envoyez-moi un message</h3>
-      <!-- Ce formulaire ouvre la messagerie du visiteur avec le message prêt à envoyer -->
+      <!-- Ce formulaire envoie le message via le Worker Cloudflare (Brevo) -->
       <form id="cf">
         <label for="n">Votre nom</label><input id="n" required placeholder="Entrez votre nom">
         <label for="m">Votre adresse e-mail</label><input id="m" type="email" required placeholder="exemple@email.com">
@@ -313,11 +313,6 @@ function show(){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',show); show();
-document.getElementById('cf').addEventListener('submit',function(e){
-  e.preventDefault();
-  var b='De : '+n.value+' ('+m.value+')\n\n'+t.value;
-  location.href='mailto:Hiba.mennani@esith.net?subject='+encodeURIComponent(o.value)+'&body='+encodeURIComponent(b);
-});
 </script>
 <script>
 (function () {
